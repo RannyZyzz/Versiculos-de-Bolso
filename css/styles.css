@@ -132,6 +132,10 @@ h1 {
   justify-content: flex-end;
 }
 
+.topo-acoes button {
+  padding-inline: 12px;
+}
+
 button,
 select,
 input {
@@ -361,6 +365,37 @@ blockquote {
   white-space: nowrap;
 }
 
+.apoio-linha {
+  margin: 14px 0 12px;
+}
+
+.botao-apoio,
+.botao-apoio-topo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.botao-apoio {
+  margin-top: 2px;
+  background: transparent;
+  color: var(--accent);
+  border-color: transparent;
+  padding-inline: 10px 14px;
+  font-weight: 600;
+}
+
+.botao-apoio:hover,
+.botao-apoio-topo:hover {
+  background: var(--card);
+  border-color: var(--line);
+}
+
+.icone-apoio {
+  display: block;
+  flex: none;
+}
+
 .gaveta {
   position: fixed;
   inset: 0;
@@ -511,6 +546,109 @@ dialog::backdrop {
   flex-wrap: wrap;
 }
 
+#dialogo-apoio {
+  width: min(440px, calc(100% - 24px));
+  max-height: min(92dvh, 780px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+}
+
+.apoio-corpo {
+  padding: 18px 18px calc(20px + env(safe-area-inset-bottom));
+}
+
+#texto-apoio {
+  margin: 8px 0 0;
+  text-wrap: pretty;
+  line-height: 1.5;
+}
+
+.qr-moldura {
+  display: grid;
+  place-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px auto 6px;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  border-radius: 18px;
+  line-height: 0;
+}
+
+.qr-moldura svg {
+  width: min(220px, 64vw);
+  height: auto;
+  display: block;
+}
+
+.qr-legenda {
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.bloco-pix {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.rotulo-pix {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.chave-pix,
+.pix-brcode {
+  display: block;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--segment);
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  word-break: break-all;
+  text-align: left;
+  user-select: all;
+}
+
+.pix-brcode {
+  max-height: 3.3em;
+  overflow: auto;
+}
+
+.bloco-pix button {
+  width: 100%;
+}
+
+button.copiado {
+  background: #1f6f5b;
+  border-color: transparent;
+  color: #fffaf3;
+}
+
+.apoio-status {
+  min-height: 1.3em;
+  margin: 12px 0 0;
+  text-align: center;
+  color: #1f6f5b;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .apoio-status {
+  color: #8dcebb;
+}
+
 @media (max-width: 720px) {
   .topo {
     flex-direction: column;
@@ -555,7 +693,10 @@ dialog::backdrop {
   .toast,
   .banner,
   .pular,
-  .rodape a {
+  .rodape a,
+  .apoio-linha,
+  .botao-apoio-topo,
+  #dialogo-apoio {
     display: none !important;
   }
 

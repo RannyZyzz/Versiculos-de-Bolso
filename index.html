@@ -63,6 +63,12 @@
         <span id="tema-icone" aria-hidden="true">☾</span>
         <span id="tema-texto">Tema escuro</span>
       </button>
+      <button type="button" class="botao-apoio-topo" data-abrir-apoio aria-label="Apoiar com Pix" aria-haspopup="dialog" aria-controls="dialogo-apoio">
+        <svg class="icone-apoio" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 19.2s-6.2-3.9-6.2-8.1A3.5 3.5 0 0 1 12 8.4a3.5 3.5 0 0 1 6.2 2.7c0 4.2-6.2 8.1-6.2 8.1z"/>
+        </svg>
+        Apoiar
+      </button>
       <button type="button" id="abrir-favoritos" aria-label="Abrir favoritos">
         Favoritos
         <span id="contagem-favoritos" class="selo-contagem">0</span>
@@ -123,6 +129,14 @@
     <p>Textos em domínio público, consultados em <a href="https://bible-api.com/">bible-api.com</a>.</p>
     <p><strong>ARC 1911</strong> — Almeida Revista e Corrigida, Lisboa, 1911.</p>
     <p><strong>BPM</strong> — Bíblia Portuguesa Mundial.</p>
+    <p class="apoio-linha">
+      <button type="button" id="abrir-apoio" class="botao-apoio" data-abrir-apoio aria-haspopup="dialog" aria-controls="dialogo-apoio">
+        <svg class="icone-apoio" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 19.2s-6.2-3.9-6.2-8.1A3.5 3.5 0 0 1 12 8.4a3.5 3.5 0 0 1 6.2 2.7c0 4.2-6.2 8.1-6.2 8.1z"/>
+        </svg>
+        Apoiar com Pix
+      </button>
+    </p>
     <p>Projeto de <a href="https://github.com/RannyZyzz">Ranniêr Reis</a> · <a href="https://github.com/RannyZyzz/Versiculos-de-Bolso">código no GitHub</a></p>
   </footer>
 
@@ -159,6 +173,29 @@
       <button type="button" id="baixar-card" class="primario" aria-label="Baixar card em PNG">Baixar PNG</button>
       <button type="button" id="compartilhar-card" aria-label="Compartilhar imagem do card">Compartilhar imagem</button>
       <button type="button" id="fechar-card" aria-label="Fechar prévia do card">Fechar</button>
+    </div>
+  </dialog>
+
+  <dialog id="dialogo-apoio" role="dialog" aria-modal="true" aria-labelledby="titulo-apoio" aria-describedby="texto-apoio">
+    <div class="apoio-corpo">
+      <header class="painel-topo">
+        <h2 id="titulo-apoio">Apoiar com Pix</h2>
+        <button type="button" id="fechar-apoio" aria-label="Fechar janela de apoio">Fechar</button>
+      </header>
+      <p id="texto-apoio" class="dialogo-nota">O Versículos de Bolso é 100% gratuito e sem anúncios. Se ele abençoa ou ajuda o seu dia, você pode apoiar o projeto com qualquer valor via Pix:</p>
+      <div id="pix-qr" class="qr-moldura" role="img" aria-label="QR Code Pix de valor livre para apoiar o Versículos de Bolso"></div>
+      <p class="qr-legenda">Valor livre — você escolhe o quanto quiser no aplicativo do banco.</p>
+      <div class="bloco-pix">
+        <p class="rotulo-pix" id="rotulo-copia-cola">Pix Copia e Cola</p>
+        <p id="pix-copia-cola" class="pix-brcode" aria-labelledby="rotulo-copia-cola"></p>
+        <button type="button" id="copiar-pix" class="primario">Copiar Pix Copia e Cola</button>
+      </div>
+      <div class="bloco-pix">
+        <p class="rotulo-pix" id="rotulo-chave">Chave aleatória</p>
+        <code id="pix-chave" class="chave-pix" aria-labelledby="rotulo-chave">1f19360f-b759-45f4-b6b6-bead3507327c</code>
+        <button type="button" id="copiar-chave">Copiar chave aleatória</button>
+      </div>
+      <p id="apoio-status" class="apoio-status" role="status" aria-live="polite"></p>
     </div>
   </dialog>
 

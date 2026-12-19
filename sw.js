@@ -1,4 +1,4 @@
-const CACHE = "versiculos-de-bolso-v1";
+const CACHE = "versiculos-de-bolso-v2";
 
 const ASSETS = [
   "./",
@@ -12,6 +12,8 @@ const ASSETS = [
   "./js/favorites.js",
   "./js/format.js",
   "./js/offline.js",
+  "./js/pix.js",
+  "./js/qrcode.js",
   "./js/theme.js",
   "./favicon.svg",
   "./manifest.webmanifest",
