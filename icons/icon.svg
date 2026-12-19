@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Versículos de Bolso">
+  <rect width="64" height="64" rx="16" fill="#8C3D2F"/>
+  <path d="M12 18h16c3.2 5.2 3.2 20.4 0 28H12V18z" fill="#F6F0E6"/>
+  <path d="M52 18H36c-3.2 5.2-3.2 20.4 0 28h16V18z" fill="#F3E4D2"/>
+  <path d="M32 18v28" stroke="#8C3D2F" stroke-width="2" stroke-linecap="round"/>
+  <path d="M16 26h8M16 32h8M40 26h8M40 32h8" stroke="#8C3D2F" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
+</svg>
