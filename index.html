@@ -1,37 +1,168 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="style.css">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538459973697183"crossorigin="anonymous"></script>
-  <meta name="google-site-verification" content="dkE9nwOxHJ8-oMwLXR0DJrPiEOWObs7pxLVL6bA9WB0" />
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538459973697183"
-     crossorigin="anonymous"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3efe6">
+  <script>
+    (function () {
+      try {
+        var tema = localStorage.getItem("vdb.tema");
+        if (tema !== "light" && tema !== "dark") {
+          tema = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        var cor = tema === "dark" ? "#141210" : "#f3efe6";
+        document.documentElement.setAttribute("data-theme", tema);
+        document.documentElement.style.colorScheme = tema;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", cor);
+      } catch (erro) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
   <title>Versículos de Bolso</title>
+  <meta name="description" content="Leia um versículo bíblico por dia ou ao acaso, em português de domínio público. Favorite, compartilhe em card e leve no bolso — funciona offline.">
+  <meta name="author" content="Ranniêr Reis">
+  <link rel="canonical" href="https://rannyzyzz.github.io/Versiculos-de-Bolso/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Versículos de Bolso">
+  <meta property="og:title" content="Versículos de Bolso">
+  <meta property="og:description" content="Um versículo por vez, do Gênesis ao Apocalipse, em traduções de domínio público. Favorite, compartilhe e leia offline.">
+  <meta property="og:url" content="https://rannyzyzz.github.io/Versiculos-de-Bolso/">
+  <meta property="og:image" content="https://rannyzyzz.github.io/Versiculos-de-Bolso/icons/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Versículos de Bolso — um versículo bíblico por vez">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Versículos de Bolso">
+  <meta name="twitter:description" content="Um versículo por vez, em português de domínio público. Funciona offline.">
+  <meta name="twitter:image" content="https://rannyzyzz.github.io/Versiculos-de-Bolso/icons/og.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Versículos">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
-<body class="light-mode">
-  <h1>Versículos de Bolso</h1>
+<body>
+  <a class="pular" href="#leitura">Ir para o versículo</a>
+  <p id="banner-rede" class="banner" hidden>Você está offline. Os favoritos e a coleção local continuam disponíveis.</p>
 
-  <div id="versiculo"></div>
-  <div id="reference"></div>
-  
-  <div>
-    <button onclick="someFunc()">Novo Versículo</button>
-    <button onclick="toggleDarkMode()">Modo Escuro</button>
+  <header class="topo">
+    <div class="marca">
+      <p class="sobretitulo">Portfólio · JavaScript puro · PWA</p>
+      <h1>Versículos de Bolso</h1>
+      <p class="lede">Um versículo por vez, do Gênesis ao Apocalipse.</p>
+    </div>
+    <div class="topo-acoes">
+      <button type="button" id="tema" aria-pressed="false" aria-label="Ativar tema escuro">
+        <span id="tema-icone" aria-hidden="true">☾</span>
+        <span id="tema-texto">Tema escuro</span>
+      </button>
+      <button type="button" id="abrir-favoritos" aria-label="Abrir favoritos">
+        Favoritos
+        <span id="contagem-favoritos" class="selo-contagem">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="controles" aria-label="Filtros do versículo">
+      <div class="segmento" role="group" aria-label="Modo do versículo">
+        <button type="button" id="modo-dia" aria-pressed="true" aria-label="Mostrar o versículo do dia">Versículo do Dia</button>
+        <button type="button" id="modo-aleatorio" aria-pressed="false" aria-label="Mostrar um versículo aleatório">Aleatório</button>
+      </div>
+      <div class="filtros">
+        <label>
+          Testamento
+          <select id="testamento">
+            <option value="all">Todos</option>
+            <option value="OT">Antigo</option>
+            <option value="NT">Novo</option>
+          </select>
+        </label>
+        <label>
+          Livro
+          <select id="livro">
+            <option value="">Todos os livros</option>
+          </select>
+        </label>
+        <label>
+          Tradução
+          <select id="traducao" aria-label="Tradução bíblica"></select>
+        </label>
+      </div>
+    </section>
+
+    <article id="leitura" class="cartao" aria-live="polite" aria-atomic="true" aria-busy="false">
+      <div class="progresso" aria-hidden="true"></div>
+      <p id="selo" class="selo">Versículo do dia</p>
+      <blockquote>
+        <p id="versiculo"></p>
+      </blockquote>
+      <p id="reference" class="referencia"></p>
+      <p id="credito" class="credito"></p>
+      <p id="aviso" class="aviso"></p>
+    </article>
+
+    <div class="acoes">
+      <button type="button" id="novo-versiculo" class="primario" aria-label="Buscar novo versículo">Novo versículo</button>
+      <button type="button" id="favorito" aria-pressed="false" aria-label="Salvar versículo nos favoritos">Salvar</button>
+      <button type="button" id="copiar" aria-label="Copiar versículo">Copiar</button>
+      <button type="button" id="compartilhar" aria-label="Compartilhar versículo">Compartilhar</button>
+      <button type="button" id="whatsapp" aria-label="Compartilhar no WhatsApp">WhatsApp</button>
+      <button type="button" id="gerar-card" aria-label="Gerar card em imagem">Card</button>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <p>Textos em domínio público, consultados em <a href="https://bible-api.com/">bible-api.com</a>.</p>
+    <p><strong>ARC 1911</strong> — Almeida Revista e Corrigida, Lisboa, 1911.</p>
+    <p><strong>BPM</strong> — Bíblia Portuguesa Mundial.</p>
+    <p>Projeto de <a href="https://github.com/RannyZyzz">Ranniêr Reis</a> · <a href="https://github.com/RannyZyzz/Versiculos-de-Bolso">código no GitHub</a></p>
+  </footer>
+
+  <div id="gaveta" class="gaveta" hidden>
+    <button type="button" id="fundo-favoritos" class="fundo" aria-label="Fechar favoritos"></button>
+    <div id="painel-favoritos" class="painel" role="dialog" aria-modal="true" aria-labelledby="titulo-favoritos">
+      <header class="painel-topo">
+        <h2 id="titulo-favoritos">Favoritos</h2>
+        <button type="button" id="fechar-favoritos" aria-label="Fechar painel de favoritos">Fechar</button>
+      </header>
+      <div class="filtros-favoritos">
+        <label class="crescer">
+          Filtrar
+          <input id="filtro-favoritos" type="search" placeholder="Texto ou referência" aria-label="Filtrar favoritos">
+        </label>
+        <label>
+          Tradução
+          <select id="filtro-traducao-favoritos" aria-label="Filtrar favoritos por tradução">
+            <option value="all">Todas</option>
+            <option value="arc1911">ARC 1911</option>
+            <option value="bpm">BPM</option>
+          </select>
+        </label>
+      </div>
+      <div id="lista-favoritos" class="lista-favoritos"></div>
+    </div>
   </div>
 
-  
-  <footer>
-    <p>Versículos da Bíblia</p>
-  </footer>
-  <script src="darkModeLocalStorage.js"></script>
-  <script src="reloadPage.js"></script>
-  <script src="randomVersiculo.js"></script>
-  <script>
-    function someFunc(){
-      refreshPage();
-    }
-  </script>
+  <dialog id="dialogo-card" aria-labelledby="card-titulo">
+    <h2 id="card-titulo">Card do versículo</h2>
+    <p class="dialogo-nota">Pronto para baixar ou enviar no WhatsApp e nos Stories.</p>
+    <img id="card-preview" alt="Prévia do card do versículo">
+    <div class="dialogo-acoes">
+      <button type="button" id="baixar-card" class="primario" aria-label="Baixar card em PNG">Baixar PNG</button>
+      <button type="button" id="compartilhar-card" aria-label="Compartilhar imagem do card">Compartilhar imagem</button>
+      <button type="button" id="fechar-card" aria-label="Fechar prévia do card">Fechar</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>

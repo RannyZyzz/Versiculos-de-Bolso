@@ -1,0 +1,17 @@
+{
+  "name": "versiculos-de-bolso",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Vitrine PWA de versículos bíblicos em domínio público.",
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 4173",
+    "verificar-api": "node scripts/verificar-api.mjs"
+  },
+  "author": "Ranniêr Reis",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
