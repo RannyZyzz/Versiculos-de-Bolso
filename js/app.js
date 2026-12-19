@@ -11,6 +11,8 @@ import {
 import { formatarCompartilhamento, formatarReferencia, nomeArquivoCard, rotuloTraducao } from "./format.js";
 import { aplicarTema, alternarTema, rotuloTema, salvarTema, temaInicial } from "./theme.js";
 import { gerarCard } from "./card.js";
+import { CHAVE_PIX, montarBrCode } from "./pix.js";
+import { gerarQrSvg } from "./qrcode.js";
 
 const CHAVE_PREFERENCIAS = "vdb.preferencias";
 
@@ -68,6 +70,16 @@ const cardPreview = document.querySelector("#card-preview");
 const baixarCard = document.querySelector("#baixar-card");
 const compartilharCard = document.querySelector("#compartilhar-card");
 const fecharCard = document.querySelector("#fechar-card");
+const botoesApoio = document.querySelectorAll("[data-abrir-apoio]");
+const dialogoApoio = document.querySelector("#dialogo-apoio");
+const fecharApoio = document.querySelector("#fechar-apoio");
+const pixQr = document.querySelector("#pix-qr");
+const pixCopiaCola = document.querySelector("#pix-copia-cola");
+const pixChave = document.querySelector("#pix-chave");
+const botaoCopiarPix = document.querySelector("#copiar-pix");
+const botaoCopiarChave = document.querySelector("#copiar-chave");
+const apoioStatus = document.querySelector("#apoio-status");
+const brCodePix = montarBrCode();
 
 const state = {
   modo: "dia",
@@ -84,6 +96,7 @@ let toastTimer = 0;
 let urlDoCard = "";
 let blobDoCard = null;
 let elementoAntesDaGaveta = null;
+let timerCopia = 0;
 
 function preferenciasAtuais() {
   return {
@@ -347,13 +360,16 @@ function aplicarRotuloTema() {
   textoTema.textContent = rotulo.texto;
 }
 
-async function copiarTexto() {
-  if (!state.atual) return;
-  const texto = formatarCompartilhamento(state.atual);
+async function escreverClipboard(texto) {
   try {
-    await navigator.clipboard.writeText(texto);
-    mostrarToast("Versículo copiado");
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(texto);
+      return true;
+    }
   } catch {
+    /* o navegador recusou a área de transferência; tenta o caminho antigo */
+  }
+  try {
     const area = document.createElement("textarea");
     area.value = texto;
     area.setAttribute("readonly", "");
@@ -363,8 +379,52 @@ async function copiarTexto() {
     area.select();
     const copiou = document.execCommand("copy");
     area.remove();
-    mostrarToast(copiou ? "Versículo copiado" : "Não foi possível copiar");
+    return copiou;
+  } catch {
+    return false;
   }
+}
+
+async function copiarTexto() {
+  if (!state.atual) return;
+  const texto = formatarCompartilhamento(state.atual);
+  const copiou = await escreverClipboard(texto);
+  mostrarToast(copiou ? "Versículo copiado" : "Não foi possível copiar");
+}
+
+function prepararApoio() {
+  pixQr.innerHTML = gerarQrSvg(brCodePix);
+  pixQr.querySelector("svg")?.setAttribute("aria-hidden", "true");
+  pixCopiaCola.textContent = brCodePix;
+  pixChave.textContent = CHAVE_PIX;
+}
+
+function restaurarBotoesCopia() {
+  for (const botao of [botaoCopiarPix, botaoCopiarChave]) {
+    if (!botao.dataset.rotulo) continue;
+    botao.textContent = botao.dataset.rotulo;
+    botao.classList.remove("copiado");
+  }
+}
+
+function abrirApoio() {
+  apoioStatus.textContent = "";
+  restaurarBotoesCopia();
+  document.body.classList.add("travado");
+  if (!dialogoApoio.open) dialogoApoio.showModal();
+}
+
+async function copiarDoApoio(botao, texto, confirmacao) {
+  if (!botao.dataset.rotulo) botao.dataset.rotulo = botao.textContent;
+  const copiou = await escreverClipboard(texto);
+  restaurarBotoesCopia();
+  botao.textContent = copiou ? "Copiado" : "Não foi possível copiar";
+  botao.classList.toggle("copiado", copiou);
+  apoioStatus.textContent = copiou ? confirmacao : "Não foi possível copiar";
+  window.clearTimeout(timerCopia);
+  timerCopia = window.setTimeout(() => {
+    restaurarBotoesCopia();
+  }, 2200);
 }
 
 async function compartilharTexto() {
@@ -553,7 +613,29 @@ fecharFavoritos.addEventListener("click", fecharGaveta);
 fundoFavoritos.addEventListener("click", fecharGaveta);
 filtroFavoritos.addEventListener("input", renderizarFavoritos);
 filtroTraducaoFavoritos.addEventListener("change", renderizarFavoritos);
+for (const botao of botoesApoio) botao.addEventListener("click", abrirApoio);
+fecharApoio.addEventListener("click", () => dialogoApoio.close());
+dialogoApoio.addEventListener("click", (evento) => {
+  if (evento.target === dialogoApoio) dialogoApoio.close();
+});
+dialogoApoio.addEventListener("close", () => {
+  document.body.classList.remove("travado");
+  window.clearTimeout(timerCopia);
+  restaurarBotoesCopia();
+  apoioStatus.textContent = "";
+});
+botaoCopiarPix.addEventListener("click", () => {
+  copiarDoApoio(botaoCopiarPix, brCodePix, "Pix Copia e Cola copiado");
+});
+botaoCopiarChave.addEventListener("click", () => {
+  copiarDoApoio(botaoCopiarChave, CHAVE_PIX, "Chave aleatória copiada");
+});
+
 document.addEventListener("keydown", (evento) => {
+  if (evento.key === "Escape" && dialogoApoio.open) {
+    evento.preventDefault();
+    dialogoApoio.close();
+  }
   if (evento.key === "Escape" && !gaveta.hidden) fecharGaveta();
   prenderFoco(evento);
 });
@@ -578,5 +660,6 @@ lerPreferencias();
 sincronizarControles();
 atualizarBannerRede();
 atualizarBotaoFavorito();
+prepararApoio();
 registrarServiceWorker();
 carregar();

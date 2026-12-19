@@ -14,6 +14,7 @@ Um versículo bíblico por vez, no bolso. Vitrine em **JavaScript puro** (ES Mod
 - Copiar o texto formatado, compartilhar pela Web Share API, abrir no WhatsApp e gerar um **card PNG** (Canvas) para Stories.
 - Tema claro/escuro, seguindo `prefers-color-scheme` na primeira visita e lembrando a escolha.
 - PWA: `manifest.webmanifest`, ícones e service worker com cache do app.
+- Apoio opcional via **Pix** (valor livre), com QR Code gerado no aparelho e Pix Copia e Cola.
 
 O botão **Novo versículo** nunca recarrega a página.
 
@@ -66,10 +67,16 @@ js/day.js               versículo do dia
 js/favorites.js         favoritos
 js/theme.js             tema
 js/card.js              card em PNG
+js/pix.js               BR Code Pix e CRC16
+js/qrcode.js            QR Code em SVG, sem rede
 js/app.js               interface
 sw.js                   cache do app e fallback offline
 manifest.webmanifest    instalação
 ```
+
+## Apoio
+
+O Versículos de Bolso é gratuito e sem anúncios. Se ele abençoa ou ajuda o seu dia, o botão **Apoiar com Pix** — no topo e no rodapé — abre um QR Code e o Pix Copia e Cola de valor livre. Tudo é gerado no próprio aparelho, sem serviço externo, e continua disponível offline.
 
 ## Licença
 
